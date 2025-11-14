@@ -247,12 +247,7 @@ class Plotter(ctk.CTkFrame):
         # # Example 3: Using split by line
         # df = pd.DataFrame([row.split(',') for row in csv_content.split('\n')], columns=columns)
 
-
         return df
-
-
-
-        return headers, last_lines
 
     def animate(self, i):
         start_time = time.time()
@@ -298,14 +293,9 @@ class Plotter(ctk.CTkFrame):
         plotting_time = time.time() - start_time
 
 
-        print(f"panda[{csv_read_time*1000:.4f} - me {read_first_and_last_lines_time*1000:.4f} plot: {plotting_time*1000:.4f} ]")
+        # print(f"panda[{csv_read_time*1000:.4f} - me {read_first_and_last_lines_time*1000:.4f} plot: {plotting_time*1000:.4f} ]")
 
-        # print(f"csv_read_time = [{csv_read_time*1000:.4f}mS]")
-        # print(f"read_first_and_last_lines_time = [{read_first_and_last_lines_time*1000:.4f}mS]")
 
-        # print(f"plotting_time = [{plotting_time*1000:.4f}mS]")
-
-        # print("dope")
         
 
 

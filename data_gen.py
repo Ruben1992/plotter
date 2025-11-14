@@ -3,7 +3,7 @@ import csv
 import random
 import time
 
-
+import call_template
 
 import threading
 import time
@@ -69,16 +69,18 @@ class DataGenerator:
             #     csv_writer = csv.DictWriter(csv_file, fieldnames=self.fieldnames)
             # csv_writer.writerow(info)
 
+            try:
             
-            if ( time.time() > self.lastUpdate + 0.5):
-                self.lastUpdate = time.time()
-                with open(self.tailfp, 'w') as csv_file:
-                    start = time.time()
-                    csv_writer = csv.DictWriter(csv_file, fieldnames=self.fieldnames)
-                    csv_writer.writeheader()
-                    for row in lastData:
-                        csv_writer.writerow(row)
-
+                if ( time.time() > self.lastUpdate + 0.5):
+                    self.lastUpdate = time.time()
+                    with open(self.tailfp, 'w') as csv_file:
+                        start = time.time()
+                        csv_writer = csv.DictWriter(csv_file, fieldnames=self.fieldnames)
+                        csv_writer.writeheader()
+                        for row in lastData:
+                            csv_writer.writerow(row)
+            except Exception as e:
+                print(f"Failed to write to file, but we are coninuing, error: {e}")
                 
                 # print(f"{self.tailfp} -took {(time.time()-start)*1000:.4f}")
 
